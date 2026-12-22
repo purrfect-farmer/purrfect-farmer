@@ -55,7 +55,7 @@ export default class TonWallet {
   }
 
   /** Broadcast one or more transfers, returning the seqno they were sent at
-   * @param {object|object[]} messages - { to, value, body?, bounce? }, `value` in nanotons or as a TON string
+   * @param {object|object[]} messages - { to, value, body?, init?, bounce? }, `value` in nanotons or as a TON string
    */
   async send(messages, { sendMode } = {}) {
     const { keyPair, contract } = await this.open();
@@ -66,14 +66,17 @@ export default class TonWallet {
       secretKey: keyPair.secretKey,
       sendMode:
         sendMode ?? SendMode.PAY_GAS_SEPARATELY + SendMode.IGNORE_ERRORS,
-      messages: [].concat(messages).map(({ to, value, body, bounce = false }) =>
-        internal({
-          to: typeof to === "string" ? Address.parse(to) : to,
-          value,
-          bounce,
-          body,
-        }),
-      ),
+      messages: []
+        .concat(messages)
+        .map(({ to, value, body, init, bounce = false }) =>
+          internal({
+            to: typeof to === "string" ? Address.parse(to) : to,
+            value,
+            bounce,
+            body,
+            init,
+          }),
+        ),
     });
 
     return seqno;

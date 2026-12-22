@@ -267,5 +267,35 @@
         "withdraw|withdraw|Withdraw|false"
       ]
     ]
+  ],
+  "frostival": [
+    [
+      "Wallet",
+      [
+        "connect-wallet|wallet|Connect Wallet|false",
+        "connect-derived-wallet|key|Connect Derived Wallet|false",
+        "connect-auto-wallet|auto|Connect Auto Wallet|false",
+        "refresh-holding|search|Refresh Holding|false"
+      ]
+    ],
+    [
+      "Frost Seal",
+      ["seal-status|search|Seal Status|false", "mint-seal|key|Mint Seal|false"]
+    ],
+    [
+      "Rewards",
+      [
+        "run-factory|check|Run Factory|false",
+        "play-free|check|Play Free Energy|false",
+        "complete-tasks|check|Complete Tasks|false"
+      ]
+    ],
+    [
+      "Withdrawal",
+      [
+        "withdrawal-status|history|Withdrawal Status|false",
+        "withdraw|withdraw|Withdraw|false"
+      ]
+    ]
   ]
 }

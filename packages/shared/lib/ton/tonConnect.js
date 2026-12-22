@@ -1,16 +1,23 @@
-import { Address, Cell } from "@ton/core";
+import { Address, Cell, loadStateInit } from "@ton/core";
 import Decimal from "decimal.js";
+
+/** Whether a message bounces: a friendly address says so itself, a raw one does */
+function isBounceable(address) {
+  return Address.isFriendly(address)
+    ? Address.parseFriendly(address).isBounceable
+    : true;
+}
 
 /** Send a TonConnect `sendTransaction` request from a wallet, checking it can be afforded, and return the TON it paid
  * @param {import("../../wallets/TonWallet.js").default} wallet
- * @param {{ messages?: { address: string, amount: string, payload?: string }[] }} transaction
- * @param {{ gasTon: number, signal?: AbortSignal, onSent?: () => Promise<void> }} options
+ * @param {{ messages?: { address: string, amount: string, payload?: string, stateInit?: string }[] }} transaction
+ * @param {{ gasTon: number, followBounce?: boolean, signal?: AbortSignal, onSent?: () => Promise<void> }} options
  * @returns {Promise<Decimal>}
  */
 export async function sendTonConnectTransaction(
   wallet,
   transaction,
-  { gasTon, signal, onSent },
+  { gasTon, followBounce = false, signal, onSent },
 ) {
   const messages = transaction?.["messages"] || [];
 
@@ -40,6 +47,10 @@ export async function sendTonConnectTransaction(
       body: message["payload"]
         ? Cell.fromBase64(message["payload"])
         : undefined,
+      init: message["stateInit"]
+        ? loadStateInit(Cell.fromBase64(message["stateInit"]).beginParse())
+        : undefined,
+      bounce: followBounce ? isBounceable(message["address"]) : undefined,
     })),
   );
 
