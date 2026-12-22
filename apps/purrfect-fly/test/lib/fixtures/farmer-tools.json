@@ -297,5 +297,31 @@
         "withdraw|withdraw|Withdraw|false"
       ]
     ]
+  ],
+  "blockmunchers": [
+    [
+      "Wallet",
+      [
+        "connect-wallet|wallet|Connect Wallet|false",
+        "connect-derived-wallet|key|Connect Derived Wallet|false",
+        "connect-auto-wallet|auto|Connect Auto Wallet|false",
+        "disconnect-wallet|disconnect|Disconnect Wallet|false"
+      ]
+    ],
+    [
+      "Rewards",
+      [
+        "collect-coins|check|Collect Coins|false",
+        "complete-tasks|check|Complete Tasks|false",
+        "redeem-promo|check|Redeem Promo Code|false"
+      ]
+    ],
+    [
+      "Withdrawal",
+      [
+        "withdrawal-status|history|Withdrawal Status|false",
+        "withdraw|withdraw|Withdraw|false"
+      ]
+    ]
   ]
 }

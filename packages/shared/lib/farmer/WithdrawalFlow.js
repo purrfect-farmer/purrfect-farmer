@@ -8,18 +8,20 @@ export default class WithdrawalFlow {
    * @param {ReturnType<import("./createFarmerCore.js").default>} options.core
    * @param {(options: { max?: number, difference: number }) => Promise<object>} options.place - places a forced withdrawal
    * @param {() => number} [options.minimum] - the live minimum, defaulting to the Auto descriptor's
+   * @param {string} [options.unit] - what amounts are counted in, defaulting to the Auto descriptor's token
    * @param {() => Promise<any>} [options.logStatus] - logs what the drop has not settled yet
    */
-  constructor({ core, place, minimum = null, logStatus = null }) {
+  constructor({ core, place, minimum = null, unit = null, logStatus = null }) {
     this.core = core;
     this.place = place;
     this.readMinimum = minimum;
+    this.unit = unit;
     this.logStatus = logStatus;
   }
 
-  /** The drop's token symbol, as its Auto descriptor names it */
+  /** What the drop's amounts are counted in */
   token() {
-    return this.core.drop.auto?.token || "";
+    return this.unit || this.core.drop.auto?.token || "";
   }
 
   /** The drop's declared minimum withdrawal */
