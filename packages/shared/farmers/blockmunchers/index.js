@@ -13,7 +13,7 @@ export default class BlockMunchersFarmer extends BaseFarmer {
   static path = "/";
   static interval = "20 */4 * * *";
   static apiDelay = 500;
-  static published = false;
+  static published = true;
 
   /** Coins are paid out as native TON, so the Auto has no jetton */
   static auto = auto;

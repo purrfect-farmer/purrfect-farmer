@@ -13,7 +13,7 @@ export default class FrostivalFarmer extends BaseFarmer {
   static path = "/";
   static interval = "10 */3 * * *";
   static apiDelay = 500;
-  static published = false;
+  static published = true;
 
   /** FSTVL is withdrawn on-chain; mining opens once the linked wallet pays for the Frost Seal, which Verify does */
   static auto = auto;
